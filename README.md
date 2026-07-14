@@ -4,6 +4,42 @@ Aplicacion de escritorio construida en Kivy para el registro de acciones en tiem
 
 El proyecto esta evolucionando hacia el estandar VREN (Volleyball Rally Expression Notation, UCSB) para que los datos capturados sean directamente utilizables en modelos de Machine Learning de prediccion de jugadas.
 
+## Capturas de la App
+
+Volleyball Stats App permite registrar partidos en tiempo real y analizar el rendimiento del equipo con métricas y mapas visuales.
+
+### Configuración de alineación inicial
+Define la fase inicial (saque/recepción) y asigna los números de camiseta a cada posición de la formación titular, incluyendo al líbero.
+
+![Alineación inicial](docs/images/inicio.png)
+
+### Registro de saque en vivo
+Pantalla principal de captura: jugador, zona de origen/destino, tipo de saque (float/jump/j-float) y resultado (ace/in play/error), con marcador y fase (SO/BP) siempre visibles.
+
+![Registro de saque](docs/images/Ejecutar_saque.png)
+
+### Registro de ataque en vivo
+Mismo flujo de captura aplicado al ataque: zona de origen, zona destino, tipo de golpe (spike/tip/roll/off-speed/dump) y calidad del resultado (kill/in play/blocked/error).
+
+![Registro de ataque](docs/images/Ejecutar_ataque.png)
+
+### Dashboard táctico
+Métricas globales del partido en tiempo real — eficiencia de ataque, recepción, side-out % y break point % — para apoyar decisiones tácticas durante el juego.
+
+![Dashboard táctico](docs/images/dashboard.png)
+
+### Mapas de análisis visual
+Visualización espacial del desempeño por zona: mapa de calor de acciones y mapas de dirección de ataque y saque, con trayectorias y tasas de éxito.
+
+![Mapa de calor](docs/images/Mapa_calor.png)
+![Dirección de ataque](docs/images/Mapa_direccion_ataque.png)
+![Dirección de saque](docs/images/Mapa_direccion_saque.png)
+
+### Reporte final y exportación
+Reporte completo del partido con formato compatible VREN (contacto, zona, coordenadas XY, fase) y exportación a CSV compatible con MaxPreps.
+
+![Reporte final](docs/images/reporte_final.png)
+
 ## Funcionalidades actuales
 
 - Registro de acciones en tiempo real: saque, ataque, recepcion, bloqueo, defensa
