@@ -1,0 +1,112 @@
+<PantallaIdioma>:
+    canvas.before:
+        Rectangle:
+            source: 'RECURSOS/IMAGENES/BACKGROUNDS/FondoIdioma.png'
+            pos: self.pos
+            size: self.size
+
+    FloatLayout:
+        Label:
+            text: "Select language / Selecciona idioma"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.6}
+            font_size: '22sp'
+            bold: True
+            color: 1, 1, 1, 1
+
+        # Botón Español
+        Button:
+            pos_hint: {'center_x': 0.35, 'center_y': 0.5}
+            size_hint: (0.12, 0.07)
+            text: "MX  Español"
+            font_size: '20sp'
+            bold: True
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            on_press: root.seleccionar("es")
+            canvas.before:
+                Color:
+                    rgba: (0.12, 0.35, 0.68, 0.90) if self.state == 'normal' else (0.08, 0.25, 0.52, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [14]
+
+        # Botón English
+        Button:
+            pos_hint: {'center_x': 0.65, 'center_y': 0.5}
+            size_hint: (0.12, 0.07)
+            text: "US  English"
+            font_size: '20sp'
+            bold: True
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            on_press: root.seleccionar("en")
+            canvas.before:
+                Color:
+                    rgba: (0.12, 0.35, 0.68, 0.90) if self.state == 'normal' else (0.08, 0.25, 0.52, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [14]
+
+        # Botón Italiano
+        Button:
+            pos_hint: {'center_x': 0.35, 'center_y': 0.35}
+            size_hint: (0.12, 0.07)
+            text: "IT  Italiano"
+            font_size: '20sp'
+            bold: True
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            on_press: root.seleccionar("it")
+            canvas.before:
+                Color:
+                    rgba: (0.12, 0.35, 0.68, 0.90) if self.state == 'normal' else (0.08, 0.25, 0.52, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [14]
+
+        # Botón Português
+        Button:
+            pos_hint: {'center_x': 0.65, 'center_y': 0.35}
+            size_hint: (0.12, 0.07)
+            text: "BR  Português"
+            font_size: '20sp'
+            bold: True
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            on_press: root.seleccionar("pt")
+            canvas.before:
+                Color:
+                    rgba: (0.12, 0.35, 0.68, 0.90) if self.state == 'normal' else (0.08, 0.25, 0.52, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [14]
+
+        # Botón Français
+        Button:
+            pos_hint: {'center_x': 0.35, 'center_y': 0.20}
+            size_hint: (0.12, 0.07)
+            text: "FR  Français"
+            font_size: '20sp'
+            bold: True
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            on_press: root.seleccionar("fr")
+            canvas.before:
+                Color:
+                    rgba: (0.12, 0.35, 0.68, 0.90) if self.state == 'normal' else (0.08, 0.25, 0.52, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [14]
+
+        Label:
+            text: "La selección se guardará automáticamente\nSelection will be saved automatically"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.28}
+            font_size: '13sp'
+            color: 0.75, 0.75, 0.75, 1
+            halign: "left"
+            text_size: self.size

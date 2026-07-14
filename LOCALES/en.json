@@ -1,0 +1,180 @@
+{
+  "headers": {
+    "jugador": "PLAYER",
+    "accion": "ACTION",
+    "zona": "ZONE",
+    "calidad": "QUALITY",
+    "toque": "Touch"
+  },
+  "acciones": {
+    "saque": "SERVE",
+    "ataque": "ATTACK",
+    "recepcion": "RECEPTION",
+    "bloqueo": "BLOCK",
+    "defensa": "DIG",
+    "set": "SET"
+  },
+  "tipo": {
+    "float":      "Float",
+    "jump":       "Jump",
+    "jump_float": "J Float",
+    "spike":      "Spike",
+    "tip":        "Tip",
+    "roll":       "Roll",
+    "off_speed":  "Off-Spd",
+    "dump":       "Dump"
+  },
+  "quality": {
+    "ace":      "ACE",
+    "kill":     "KILL",
+    "en_juego": "IN PLAY",
+    "bloqueado":"BLOCKED",
+    "error":    "ERROR",
+    "perfecto": "PERFECT",
+    "bueno":    "GOOD",
+    "malo":     "BAD",
+    "punto":    "POINT",
+    "toque":    "TOUCH",
+    "ninguno":  "NONE"
+  },
+  "zonas": {
+    "nuestra": "OUR COURT",
+    "rival":   "RIVAL COURT"
+  },
+  "marcador": {
+    "ganamos": "WE SCORE",
+    "perdemos": "THEY SCORE"
+  },
+  "fin_rally": {
+    "label": "End of Rally:",
+    "hint":  "Reason... (Optional)"
+  },
+  "menu": {
+    "ayuda":     "HELP",
+    "rotacion":  "ROT",
+    "mapas":     "MAPS",
+    "sub":       "SUB",
+    "reporte":   "REPORT",
+    "nuevo_set": "NEW\nSET",
+    "fin":       "END"
+  },
+  "rotacion": {
+    "titulo":   "Current Rotation",
+    "rotacion": "Rotation",
+    "pos":      "Pos",
+    "libero":   "Libero"
+  },
+  "sub": {
+    "titulo":        "Player Substitution",
+    "selecciona_pos":"Select position to substitute:",
+    "pos":           "Pos",
+    "jersey_entra":  "Jersey entering:",
+    "confirmar":     "Confirm Change"
+  },
+  "idioma": {
+    "titulo":  "Select your language",
+    "guardar": "Continue"
+  },
+  "inicio": {
+    "titulo":         "VOLLEYBALL STATS",
+    "nuevo_partido":  "+ NEW MATCH",
+    "recientes":      "Recent Matches:",
+     "sin_partidos": "No matches registered.\nPress 'New Match' to get started."
+  },
+  "configuracion": {
+    "titulo":       "MATCH CONFIGURATION",
+    "hint_equipo":  "Team name",
+    "hint_rival":   "Opponent name",
+    "iniciar_set":  "Start Set",
+    "error_nombres":"⚠️ You must fill in both names."
+  },
+  "general": {
+    "volver":   "< Back",
+    "aceptar":  "Accept",
+    "cancelar": "Cancel"
+  },
+  "alineacion": {
+    "titulo":           "Starting Lineup",
+    "fase_inicial":     "Starting Phase:",
+    "con_saque":        "Serving",
+    "en_recepcion":     "Receiving",
+    "pos":              "Pos",
+    "libero":           "Libero (q)",
+    "guardar":          "Save Lineup",
+    "error_libero":     "⚠️ Invalid value in Libero: must be a number",
+    "error_vacia":      "⚠️ Position {} is empty",
+    "error_invalida":   "⚠️ Invalid value in position {}: must be a number",
+    "error_duplicados": "⚠️ There are duplicate jerseys in the lineup"
+  },
+  "reporte": {
+    "sin_datos":          "Report: No data",
+    "titulo":             "Report: {} vs {}",
+    "col_set":            "Set",
+    "col_rally":          "Rally",
+    "col_marcador":       "Score",
+    "col_jugador":        "Player",
+    "col_accion":         "Action",
+    "col_zona":           "Zone",
+    "col_calidad":        "Quality",
+    "exportar":           "EXPORT TO CSV (MAXPREPS)",
+    "export_ok_titulo":   "Export Successful! ✅",
+    "export_ok_msg":      "Your file has been saved at:\n\n{}",
+    "export_error_titulo":"Error ❌",
+    "export_error_msg":   "A problem occurred while exporting:\n\n{}"
+  },
+  "mapas": {
+    "titulo":        "Data Analysis: Visual Maps",
+    "tipos_mapa":    "Map Types",
+    "todos":         "All",
+    "btn_ataque":    "3. Attack Efficiency",
+    "btn_recepcion": "5. Reception Heat",
+    "btn_saque":     "1. Serve Efficiency",
+    "btn_defensa":   "6. Dig Zones",
+    "btn_dir_ataque":"4. Attack Direction",
+    "btn_dir_saque": "2. Serve Direction",
+    "cerrar":        "Close Analysis",
+    "exito":         "Success",
+    "con_direccion": "With direction",
+    "sin_destino":   "No target zone"
+  },
+  "ayuda": {
+    "titulo":       "Tactical Manual: Quick Code Guide",
+    "cerrar":       "Close Manual",
+    "card1_titulo": "1. CODE STRUCTURE",
+    "card1_texto":  "[size=24][b][color=33CC33]Action[/color] + [color=3399FF]Slot[/color] + [color=FF9900]Zone[/color] + [color=CC3333]Result[/color][/b][/size]\nExample: [b]s11a[/b] (Serve from slot 1, zone 1, Ace)",
+    "card2_titulo": "2. ACTIONS (Skills)",
+    "card2_texto":  "  [b]s[/b] = Serve\n  [b]a[/b] = Attack\n  [b]r[/b] = Reception\n  [b]d[/b] = Dig\n  [b]b[/b] = Block\n  [b]e[/b] = Set",
+    "card3_titulo": "3. SLOTS AND ZONES",
+    "card3_texto":  "[b]Slots (Origin):[/b] 1 to 6 (player's current position on court).\n[b]Zones (Target):[/b] 1 to 6 per standard volleyball map.\n(1=Back Right, 6=Back Center, 5=Back Left, etc.)",
+    "card4_titulo": "4. RESULTS (Evaluation)",
+    "card4_texto":  "[color=33CC33][b]Positive:[/b][/color]   [b]k[/b] (Kill),  [b]a[/b] (Ace),  [b]+[/b] (Positive),  [b]p[/b] (Perfect)\n[color=CC3333][b]Negative:[/b][/color]   [b]e[/b] (Error),  [b]=[/b] (Direct error)\n[color=AAAAAA][b]Neutral:[/b][/color]   [b]-[/b] (Bad),  [b]![/b] (Regular)",
+    "card5_titulo": "5. ATTACK WITH DIRECTION",
+    "card5_texto":  "When choosing ATTACK, after selecting the ORIGIN zone the court switches to RIVAL view.\nYou can mark the TARGET zone (optional) to generate the arrow map.\nIf the game is fast, skip the target and press QUALITY directly.",
+    "card6_titulo": "📝 PRACTICAL EXAMPLES",
+    "card6_texto":  "• [b]a43k[/b] → Attack from slot 4, zone 3, [color=33CC33]Kill[/color].\n• [b]r65-[/b] → Reception from slot 6, zone 5, [color=CC3333]Bad[/color].\n• [b]s51=[/b] → Serve from slot 5, zone 1, [color=CC3333]Error[/color]."
+  },
+  "dashboard": {
+    "titulo":           "Tactical Dashboard: Decision Making",
+    "tab_global":       "Global Metrics",
+    "tab_rotaciones":   "Rotation Balance",
+    "tab_lideres":      "Leaders",
+    "eff_ataque":       "Attack Efficiency",
+    "recepcion":        "Reception (+/#)",
+    "side_out":         "Side-Out %",
+    "break_point":      "Break Point %",
+    "rotacion":         "Rotation",
+    "max_anotador":     "Top Scorer",
+    "mejor_recepcion":  "Best Reception",
+    "mas_errores":      "Most Errors",
+    "cerrar":           "Close Dashboard"
+  },
+  "errores": {
+    "titulo":               "⚠️ Attention",
+    "entendido":            "Got it",
+    "libero_posicion":      "The libero can ONLY play in back row positions (1, 5, 6).",
+    "libero_no_registrado": "No libero registered for this set.",
+    "faltan_datos":         "Missing data. Select PLAYER, ACTION and ZONE first.",
+    "no_partido":           "No active match.",
+    "nada_que_deshacer":    "No actions to undo."
+  }
+}

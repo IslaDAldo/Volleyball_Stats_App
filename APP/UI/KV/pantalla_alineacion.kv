@@ -1,0 +1,147 @@
+<PantallaAlineacion>:
+    # 1. LA BASE AHORA ES UN FLOATLAYOUT PARA PERMITIR ELEMENTOS FLOTANTES
+    FloatLayout:
+
+        # 2. TU DISEÑO ORIGINAL SE MANTIENE AQUÍ ADENTRO
+        BoxLayout:
+            orientation: "vertical"
+            # Ajustamos el padding (Izquierda, Arriba, Derecha, Abajo)
+            # Le damos 70 arriba para que el título no quede escondido detrás del botón
+            padding: [20, 70, 20, 20] 
+            spacing: 10
+
+            # Título
+            Label:
+                text: root.lbl_titulo
+                font_size: 24
+                bold: True
+                size_hint_y: 0.1
+
+            # Selección de fase inicial
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: 0.1
+                spacing: 20
+                padding: [20, 0]
+
+                Label:
+                    text: root.lbl_fase_inicial
+                    size_hint_x: 0.3
+                    halign: "right"
+                    valign: "middle"
+                    text_size: self.size
+
+                BoxLayout:
+                    orientation: "horizontal"
+                    size_hint_x: 0.7
+                    spacing: 15
+
+                    BoxLayout:
+                        orientation: "horizontal"
+                        spacing: 5
+                        
+                        CheckBox:
+                            id: radio_saque
+                            group: "fase"
+                            size_hint_x: 0.2
+                            on_active: if self.active: root.seleccionar_fase('BP')   # Con Saque
+                        
+                        Label:
+                            text: root.lbl_con_saque
+                            size_hint_x: 0.8
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+
+                    BoxLayout:
+                        orientation: "horizontal"
+                        spacing: 5
+                        
+                        CheckBox:
+                            id: radio_recepcion
+                            group: "fase"
+                            size_hint_x: 0.2
+                            on_active: if self.active: root.seleccionar_fase('SO')   # En Recepción
+                        
+                        Label:
+                            text: root.lbl_en_recepcion
+                            size_hint_x: 0.8
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+
+            # Grid de posiciones
+            GridLayout:
+                cols: 2
+                spacing: 10
+                size_hint_y: 0.6
+
+                Label:
+                    text: root.lbl_pos1
+                TextInput:
+                    id: pos1
+                    multiline: False
+                    input_filter: "int"
+
+                Label:
+                    text: root.lbl_pos2
+                TextInput:
+                    id: pos2
+                    multiline: False
+                    input_filter: "int"
+
+                Label:
+                    text: root.lbl_pos3
+                TextInput:
+                    id: pos3
+                    multiline: False
+                    input_filter: "int"
+
+                Label:
+                    text: root.lbl_pos4
+                TextInput:
+                    id: pos4
+                    multiline: False
+                    input_filter: "int"
+
+                Label:
+                    text: root.lbl_pos5
+                TextInput:
+                    id: pos5
+                    multiline: False
+                    input_filter: "int"
+
+                Label:
+                    text: root.lbl_pos6
+                TextInput:
+                    id: pos6
+                    multiline: False
+                    input_filter: "int"
+
+                Label:
+                    text: root.lbl_libero
+                TextInput:
+                    id: posq
+                    multiline: False
+                    input_filter: "int"
+
+            # Botón guardar
+            Button:
+                text: root.lbl_guardar
+                size_hint_y: 0.2
+                font_size: 18
+                bold: True
+                on_press: root.guardar_alineacion()
+
+        # 3. EL BOTÓN "VOLVER" SE QUEDA AFUERA, COMO HIJO DEL FLOATLAYOUT
+        # De esta forma, respeta estrictamente el pos_hint y flota sobre el resto
+        Button:
+            text: root.lbl_volver
+            size_hint: (None, None)
+            size: (100, 45)  
+            pos_hint: {'x': 0.02, 'top': 0.98}  
+            background_color: (0.2, 0.2, 0.2, 1) 
+            color: (1, 1, 1, 1)
+            on_press: 
+                app.root.transition.direction = 'right'
+                app.root.current = 'configuracion'

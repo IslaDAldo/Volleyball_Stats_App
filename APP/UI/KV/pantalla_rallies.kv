@@ -1,0 +1,1007 @@
+#:kivy 2.0.0
+
+# ============================================================
+# CLASES REUTILIZABLES
+# ============================================================
+<BtnMenu@Button>:
+    background_color: 0, 0, 0, 0
+    background_normal: ''
+    background_down: ''
+    bold: True
+    font_size: '20sp'
+    color: 0.05, 0.05, 0.1, 1
+    halign: 'center'
+    valign: 'middle'
+    text_size: self.size
+    canvas.before:
+        Color:
+            rgba: (0.45, 0.75, 0.92, 1) if self.state == 'normal' else (0.28, 0.58, 0.78, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [10]
+
+<BtnQuality@BtnQualityWidget>:
+    font_size: '30sp'
+
+<BtnTipo@Button>:
+    background_color: 0, 0, 0, 0
+    background_normal: ''
+    background_down: ''
+    bold: True
+    font_size: '13sp'
+    color: 0.9, 0.9, 0.9, 1
+    halign: 'center'
+    valign: 'middle'
+    text_size: self.size
+    canvas.before:
+        Color:
+            rgba: (0.18, 0.22, 0.28, 1) if self.state == 'normal' else (0.55, 0.35, 0.05, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [8]
+
+# ============================================================
+<PantallaRallies>:
+    canvas.before:
+        Rectangle:
+            id: fondo_cancha
+            source: 'RECURSOS/IMAGENES/BACKGROUNDS/Fondo_Actualizado.png'
+            pos: self.pos
+            size: self.size
+
+    FloatLayout:
+
+        # ════════════════════════════════════════
+        # TOP BAR
+        # ════════════════════════════════════════
+        BoxLayout:
+            orientation: 'horizontal'
+            pos_hint: {'x': 0.0, 'y': 0.92}
+            size_hint: (1.0, 0.08)
+            padding: [10, 4, 10, 4]
+            spacing: 12
+            canvas.before:
+                Color:
+                    rgba: 0.10, 0.12, 0.16, 0.90
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: root.lbl_partido_titulo
+                font_size: '18sp'
+                bold: True
+                color: 1, 1, 1, 1
+                size_hint_x: 0.38
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+
+            Label:
+                text: root.lbl_rally_set_info
+                font_size: '17sp'
+                bold: True
+                color: 0.85, 0.95, 1, 1
+                size_hint_x: 0.20
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+
+            # Dots de toque (1°/2°/3°)
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_x: 0.22
+                spacing: 8
+                padding: [0, 8, 0, 8]
+                Label:
+                    text: root.lbl_toque_indicador
+                    font_size: '13sp'
+                    color: 0.7, 0.7, 0.7, 1
+                    size_hint_x: None
+                    width: '55dp'
+                Widget:
+                    size_hint: (None, None)
+                    size: ('20dp', '20dp')
+                    canvas:
+                        Color:
+                            rgba: (0.25, 0.85, 0.95, 1) if root.contact_number >= 1 else (0.3, 0.3, 0.3, 1)
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                Widget:
+                    size_hint: (None, None)
+                    size: ('20dp', '20dp')
+                    canvas:
+                        Color:
+                            rgba: (0.20, 0.85, 0.25, 1) if root.contact_number >= 2 else (0.3, 0.3, 0.3, 1)
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                Widget:
+                    size_hint: (None, None)
+                    size: ('20dp', '20dp')
+                    canvas:
+                        Color:
+                            rgba: (0.92, 0.20, 0.20, 1) if root.contact_number >= 3 else (0.3, 0.3, 0.3, 1)
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+
+            # Badge SO/BP
+            Label:
+                text: root.lbl_fase_badge
+                font_size: '16sp'
+                bold: True
+                size_hint_x: 0.05
+                color: (0.25, 0.85, 0.95, 1) if root.fase_actual == "SO" else (0.95, 0.75, 0.15, 1)
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+                canvas.before:
+                    Color:
+                        rgba: (0.05, 0.25, 0.35, 1) if root.fase_actual == "SO" else (0.30, 0.20, 0.02, 1)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [8]
+
+            Widget:
+                size_hint_x: 0.30
+
+        # ════════════════════════════════════════
+        # MENÚ LATERAL
+        # ════════════════════════════════════════
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.006, 'y': 0.25}
+            size_hint: (0.074, 0.55)
+            spacing: 7
+
+            BtnMenu:
+                text: root.lbl_menu_ayuda
+                on_press: root.on_help_pressed()
+            BtnMenu:
+                text: root.lbl_menu_mapas
+                on_press: root.on_map_pressed()
+            BtnMenu:
+                text: root.lbl_menu_reporte
+                on_press: root.on_report_pressed()    
+            BtnMenu:
+                text: root.lbl_menu_rotacion
+                on_press: root.on_rot_pressed()
+            BtnMenu:
+                text: root.lbl_menu_sub
+                on_press: root.on_sub_pressed()
+            BtnMenu:
+                text: root.lbl_menu_nuevo_set
+                on_press: root.on_newset_pressed()
+            BtnMenu:
+                text: root.lbl_menu_fin
+                on_press: root.on_end_pressed()
+
+        BtnMenu:
+            pos_hint: {'x': 0.006, 'y': 0.021}
+            size_hint: (0.074, 0.08)
+            text: "↺"
+            font_size: '37sp'
+            font_name: 'data/fonts/DejaVuSans.ttf'
+            on_press: root.on_undo_pressed()
+
+        # ════════════════════════════════════════
+        # JUGADORES — header + grid
+        # ════════════════════════════════════════
+        Label:
+            text: root.lbl_header_jugador
+            pos_hint: {'x': 0.11, 'y': 0.9}
+            size_hint: (0.06, 0.04)
+            font_size: '14sp'
+            bold: True
+            color: 0.85, 0.95, 1, 1
+            halign: 'center'
+            valign: 'middle'
+            canvas.before:
+                Color:
+                    rgba: 0.10, 0.20, 0.35, 0.85
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [6]
+
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.098, 'y': 0.12}
+            size_hint: (0.082, 0.76)
+            spacing: 0.1
+            padding: 0.1
+
+            Button:
+                id: btn_pos_1
+                background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                on_press: root.on_player_1()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "1" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: str(int(root.jersey_pos1)) if root.jersey_pos1 else ""
+                    font_size: '32sp'
+                    bold: True
+                    color: 0, 0, 0, 1
+                    pos: self.parent.pos
+                    size: self.parent.size
+
+            Button:
+                id: btn_pos_2
+                background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                on_press: root.on_player_2()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "2" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: str(int(root.jersey_pos2)) if root.jersey_pos2 else ""
+                    font_size: '32sp'
+                    bold: True
+                    color: 0, 0, 0, 1
+                    pos: self.parent.pos
+                    size: self.parent.size
+
+            Button:
+                id: btn_pos_3
+                background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                on_press: root.on_player_3()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "3" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: str(int(root.jersey_pos3)) if root.jersey_pos3 else ""
+                    font_size: '32sp'
+                    bold: True
+                    color: 0, 0, 0, 1
+                    pos: self.parent.pos
+                    size: self.parent.size
+
+            Button:
+                id: btn_pos_4
+                background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                on_press: root.on_player_4()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "4" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: str(int(root.jersey_pos4)) if root.jersey_pos4 else ""
+                    font_size: '32sp'
+                    bold: True
+                    color: 0, 0, 0, 1
+                    pos: self.parent.pos
+                    size: self.parent.size
+
+            Button:
+                id: btn_pos_5
+                background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                on_press: root.on_player_5()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "5" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: str(int(root.jersey_pos5)) if root.jersey_pos5 else ""
+                    font_size: '32sp'
+                    bold: True
+                    color: 0, 0, 0, 1
+                    pos: self.parent.pos
+                    size: self.parent.size
+
+            Button:
+                id: btn_pos_6
+                background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_template.png'
+                on_press: root.on_player_6()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "6" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: str(int(root.jersey_pos6)) if root.jersey_pos6 else ""
+                    font_size: '32sp'
+                    bold: True
+                    color: 0, 0, 0, 1
+                    pos: self.parent.pos
+                    size: self.parent.size
+
+        # Líbero
+        Button:
+            id: btn_banca_libero
+            pos_hint: {'center_x': 0.14, 'center_y': 0.05}
+            size_hint: (0.055, 0.09)
+            background_normal: 'RECURSOS/IMAGENES/PLAYER/shirt_libero.png'
+            background_down: 'RECURSOS/IMAGENES/PLAYER/shirt_libero.png'
+            on_press: root.seleccionar_libero()
+            canvas.after:
+                Color:
+                    rgba: 0.15, 0.50, 0.85, 0.4 if root.jugador_seleccionado == "q" else 0
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                id: lbl_banca_libero
+                text: str(root.jersey_libero) if root.jersey_libero else ""
+                font_size: '32sp'
+                bold: True
+                color: 1, 1, 1, 1
+                pos: self.parent.pos
+                size: self.parent.size
+
+        # ════════════════════════════════════════
+        # CANCHA — etiquetas + widget interactivo
+        # ════════════════════════════════════════
+
+        # Etiqueta Nuestra Cancha
+        Label:
+            text: root.lbl_cancha_nuestra
+            pos_hint: {'center_x': 0.36, 'y': 0.75}
+            size_hint: (0.20, 0.04)
+            font_size: '14sp'
+            bold: True
+            color: (1.0, 0.9, 0.1, 1) if not root.modo_zona_destino else (0.5, 0.5, 0.5, 0.5)
+            halign: 'center'
+            canvas.before:
+                Color:
+                    rgba: (0.35, 0.30, 0.05, 0.7) if not root.modo_zona_destino else (0.15, 0.15, 0.15, 0.4)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [6]
+
+        # Etiqueta Cancha Rival
+        Label:
+            text: root.lbl_cancha_rival
+            pos_hint: {'center_x': 0.63, 'y': 0.75}
+            size_hint: (0.20, 0.04)
+            font_size: '14sp'
+            bold: True
+            color: (0.20, 1.0, 0.20, 1) if root.modo_zona_destino else (0.8, 0.8, 0.8, 0.7)
+            halign: 'center'
+            canvas.before:
+                Color:
+                    rgba: (0.10, 0.35, 0.10, 0.7) if root.modo_zona_destino else (0.15, 0.15, 0.15, 0.4)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [6]
+
+        # Widget de toque directo sobre la cancha
+        CanchaInteractiva:
+            id: cancha_widget
+            pantalla_ref: root
+            pos_hint: {'x': 0.19, 'y': 0.11}
+            size_hint: (0.58, 0.7)
+
+        # ════════════════════════════════════════
+        # ACCIONES — header + grid
+        # ════════════════════════════════════════
+        Label:
+            text: root.lbl_header_accion
+            pos_hint: {'x': 0.83, 'y': 0.9}
+            size_hint: (0.12, 0.04)
+            font_size: '14sp'
+            bold: True
+            color: 0.85, 0.95, 1, 1
+            halign: 'center'
+            valign: 'middle'
+            canvas.before:
+                Color:
+                    rgba: 0.10, 0.20, 0.35, 0.85
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [6]
+
+        GridLayout:
+            cols: 2
+            rows: 3
+            pos_hint: {'x': 0.80, 'y': 0.51}
+            size_hint: (0.20, 0.38)
+            spacing: 7
+            padding: 4
+
+            Button:
+                background_normal: 'RECURSOS/IMAGENES/ACTIONS/btn_attack.png'
+                background_down: 'RECURSOS/IMAGENES/ACTIONS/btn_attack.png'
+                on_press: root.on_action_attack()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.accion_seleccionada == "a" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: root.lbl_accion_ataque
+                    pos: self.parent.x, self.parent.y
+                    size: self.parent.size
+                    font_size: '15sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: 'center'
+                    valign: 'middle'
+                    text_size: self.size
+
+            Button:
+                background_normal: 'RECURSOS/IMAGENES/ACTIONS/btn_serve.png'
+                background_down: 'RECURSOS/IMAGENES/ACTIONS/btn_serve.png'
+                on_press: root.on_action_serve()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.accion_seleccionada == "s" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: root.lbl_accion_saque
+                    pos: self.parent.x, self.parent.y
+                    size: self.parent.size
+                    font_size: '15sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: 'center'
+                    valign: 'middle'
+                    text_size: self.size
+
+            Button:
+                background_normal: 'RECURSOS/IMAGENES/ACTIONS/btn_reception.png'
+                background_down: 'RECURSOS/IMAGENES/ACTIONS/btn_reception.png'
+                on_press: root.on_action_reception()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.accion_seleccionada == "r" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: root.lbl_accion_recepcion
+                    pos: self.parent.x, self.parent.y
+                    size: self.parent.size
+                    font_size: '15sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: 'center'
+                    valign: 'middle'
+                    text_size: self.size
+
+            Button:
+                background_normal: 'RECURSOS/IMAGENES/ACTIONS/btn_defense.png'
+                background_down: 'RECURSOS/IMAGENES/ACTIONS/btn_defense.png'
+                on_press: root.on_action_defense()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.accion_seleccionada == "d" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: root.lbl_accion_defensa
+                    pos: self.parent.x, self.parent.y
+                    size: self.parent.size
+                    font_size: '15sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: 'center'
+                    valign: 'middle'
+                    text_size: self.size
+
+            Button:
+                background_normal: 'RECURSOS/IMAGENES/ACTIONS/btn_block.png'
+                background_down: 'RECURSOS/IMAGENES/ACTIONS/btn_block.png'
+                on_press: root.on_action_block()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.accion_seleccionada == "b" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: root.lbl_accion_bloqueo
+                    pos: self.parent.x, self.parent.y
+                    size: self.parent.size
+                    font_size: '15sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: 'center'
+                    valign: 'middle'
+                    text_size: self.size
+
+            Button:
+                background_normal: 'RECURSOS/IMAGENES/ACTIONS/btn_set.png'
+                background_down: 'RECURSOS/IMAGENES/ACTIONS/btn_set.png'
+                on_press: root.on_action_set()
+                canvas.after:
+                    Color:
+                        rgba: 0.15, 0.50, 0.85, 0.4 if root.accion_seleccionada == "e" else 0
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                Label:
+                    text: root.lbl_accion_set
+                    pos: self.parent.x, self.parent.y
+                    size: self.parent.size
+                    font_size: '15sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: 'center'
+                    valign: 'middle'
+                    text_size: self.size
+
+        # ════════════════════════════════════════
+        # TIPO — serve_type (solo con SAQUE)
+        # ════════════════════════════════════════
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.80, 'y': 0.38} if root.tipo_accion == "serve" else {'x': 2, 'y': 2}
+            size_hint: (0.19, 0.11)
+            spacing: 4
+
+            Label:
+                text: "Type"
+                font_size: '12sp'
+                bold: True
+                color: 0.8, 0.8, 0.5, 1
+                size_hint_y: None
+                height: '16dp'
+                halign: 'center'
+
+            BoxLayout:
+                orientation: 'horizontal'
+                spacing: 4
+
+                BtnTipo:
+                    text: root.lbl_tipo_float
+                    on_press: root.on_serve_type("float")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.serve_type_sel == "float" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+                BtnTipo:
+                    text: root.lbl_tipo_jump
+                    on_press: root.on_serve_type("jump")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.serve_type_sel == "jump" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+                BtnTipo:
+                    text: root.lbl_tipo_jfloat
+                    on_press: root.on_serve_type("jump-float")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.serve_type_sel == "jump-float" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+        # ════════════════════════════════════════
+        # TIPO — hit_type (solo con ATAQUE o SET)
+        # ════════════════════════════════════════
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.80, 'y': 0.38} if root.tipo_accion in ["attack", "set"] else {'x': 2, 'y': 2}
+            size_hint: (0.19, 0.11)
+            spacing: 4
+
+            Label:
+                text: "Type"
+                font_size: '12sp'
+                bold: True
+                color: 0.8, 0.8, 0.5, 1
+                size_hint_y: None
+                height: '16dp'
+                halign: 'center'
+
+            GridLayout:
+                cols: 3
+                spacing: 3
+
+                BtnTipo:
+                    text: root.lbl_tipo_spike
+                    on_press: root.on_hit_type("spike")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.hit_type_sel == "spike" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [6]
+                BtnTipo:
+                    text: root.lbl_tipo_tip
+                    on_press: root.on_hit_type("tip")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.hit_type_sel == "tip" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [6]
+                BtnTipo:
+                    text: root.lbl_tipo_roll
+                    on_press: root.on_hit_type("roll")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.hit_type_sel == "roll" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [6]
+                BtnTipo:
+                    text: root.lbl_tipo_offspeed
+                    on_press: root.on_hit_type("off-speed")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.hit_type_sel == "off-speed" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [6]
+                BtnTipo:
+                    text: root.lbl_tipo_dump
+                    on_press: root.on_hit_type("dump")
+                    canvas.before:
+                        Color:
+                            rgba: (0.55, 0.35, 0.05, 1) if root.hit_type_sel == "dump" else (0.18, 0.22, 0.28, 1)
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [6]
+                Widget:
+
+        # ════════════════════════════════════════
+        # QUALITY — header + bloques por acción
+        # ════════════════════════════════════════
+
+        # Quality — SAQUE
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.825, 'y': 0.12} if root.tipo_accion == "serve" else {'x': 2, 'y': 2}
+            size_hint: (0.15, 0.25)
+            spacing: 8
+            padding: 4
+
+            BtnQuality:
+                text: root.lbl_q_ace
+                base_color: 0.30, 0.80, 0.30, 0.90
+                on_press: root.on_quality("a")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "a" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_en_juego
+                on_press: root.on_quality("i")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "i" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_error
+                base_color: 0.85, 0.15, 0.15, 0.85
+                on_press: root.on_quality("e")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "e" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+        # Quality — ATAQUE
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.825, 'y': 0.11} if root.tipo_accion == "attack" else {'x': 2, 'y': 2}
+            size_hint: (0.15, 0.25)
+            spacing: 8
+            padding: 4
+
+            BtnQuality:
+                text: root.lbl_q_kill
+                base_color: 0.30, 0.80, 0.30, 0.90
+                on_press: root.on_quality("k")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "k" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_en_juego
+                on_press: root.on_quality("c")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "c" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_bloqueado
+                base_color: 0.55, 0.30, 0.05, 0.90
+                on_press: root.on_quality("m")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "m" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_error
+                base_color: 0.85, 0.15, 0.15, 0.85
+                on_press: root.on_quality("e")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "e" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+        # Quality — SET
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.825, 'y': 0.11} if root.tipo_accion == "set" else {'x': 2, 'y': 2}
+            size_hint: (0.15, 0.25)
+            spacing: 8
+            padding: 4
+
+            BtnQuality:
+                text: root.lbl_q_perfecto
+                base_color: 0.30, 0.80, 0.30, 0.90
+                on_press: root.on_quality("p")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "p" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_bueno
+                on_press: root.on_quality("+")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "+" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_malo
+                base_color: 0.55, 0.30, 0.05, 0.90
+                on_press: root.on_quality("-")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "-" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_error
+                base_color: 0.85, 0.15, 0.15, 0.85
+                on_press: root.on_quality("e")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "e" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+        # Quality — RECEPCIÓN / DEFENSA
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.825, 'y': 0.11} if root.tipo_accion in ["reception", "dig"] else {'x': 2, 'y': 2}
+            size_hint: (0.15, 0.25)
+            spacing: 8
+            padding: 4
+
+            BtnQuality:
+                text: root.lbl_q_perfecto
+                base_color: 0.30, 0.80, 0.30, 0.90
+                on_press: root.on_quality("p")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "p" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_bueno
+                on_press: root.on_quality("+")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "+" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_malo
+                base_color: 0.55, 0.30, 0.05, 0.90
+                on_press: root.on_quality("!")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "!" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_error
+                base_color: 0.85, 0.15, 0.15, 0.85
+                on_press: root.on_quality("-")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "-" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+        # Quality — BLOQUEO
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0.825, 'y': 0.12} if root.tipo_accion == "block" else {'x': 2, 'y': 2}
+            size_hint: (0.15, 0.25)
+            spacing: 8
+            padding: 4
+
+            BtnQuality:
+                text: root.lbl_q_punto
+                base_color: 0.30, 0.80, 0.30, 0.90
+                on_press: root.on_quality("k")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "k" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_toque
+                on_press: root.on_quality("t")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "t" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+            BtnQuality:
+                text: root.lbl_q_ninguno
+                base_color: 0.30, 0.30, 0.30, 0.90
+                on_press: root.on_quality("n")
+                canvas.after:
+                    Color:
+                        rgba: 1, 1, 1, 0.35 if root.quality_seleccionada == "n" else 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+        # ════════════════════════════════════════
+        # MARCADOR — LOSE
+        # ════════════════════════════════════════
+        FloatLayout:
+            pos_hint: {'center_x': 0.36, 'center_y': 0.05}
+            size_hint: (0.20, 0.12)
+            Button:
+                pos_hint: {'x': 0, 'y': 0}
+                size_hint: (1, 1)
+                background_normal: 'RECURSOS/IMAGENES/BACKGROUNDS/bg_lose.png'
+                background_down: 'RECURSOS/IMAGENES/BACKGROUNDS/bg_lose.png'
+                on_press: root.on_lose_pressed()
+            Label:
+                text: root.lbl_marcador_lose
+                pos_hint: {'x': 0.1, 'y': 0.3}
+                size_hint: (0.55, 0.4)
+                font_size: '20sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+            Label:
+                text: str(root.marcador_rival)
+                font_size: '42sp'
+                bold: True
+                color: 1, 1, 1, 1
+                pos_hint: {'center_x': 0.83, 'center_y': 0.5}
+
+        # ════════════════════════════════════════
+        # MARCADOR — WIN
+        # ════════════════════════════════════════
+        FloatLayout:
+            pos_hint: {'center_x': 0.62, 'center_y': 0.05}
+            size_hint: (0.20, 0.12)
+            Button:
+                pos_hint: {'x': 0, 'y': 0}
+                size_hint: (1, 1)
+                background_normal: 'RECURSOS/IMAGENES/BACKGROUNDS/bg_win.png'
+                background_down: 'RECURSOS/IMAGENES/BACKGROUNDS/bg_win.png'
+                on_press: root.on_win_pressed()
+            Label:
+                text: root.lbl_marcador_win
+                pos_hint: {'x': 0.43, 'y': 0.3}
+                size_hint: (0.55, 0.4)
+                font_size: '20sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+            Label:
+                text: str(root.marcador_us)
+                font_size: '42sp'
+                bold: True
+                color: 1, 1, 1, 1
+                pos_hint: {'center_x': 0.18, 'center_y': 0.5}
+
+        # ════════════════════════════════════════
+        # FIN DEL RALLY
+        # ════════════════════════════════════════
+        BoxLayout:
+            orientation: 'horizontal'
+            pos_hint: {'center_x': 0.86, 'center_y': 0.05}
+            size_hint: (0.22, 0.09)
+            spacing: 6
+
+            Label:
+                text: root.lbl_fin_rally_label
+                font_size: '12sp'
+                color: 0.75, 0.75, 0.75, 1
+                size_hint_x: None
+                width: '80dp'
+                halign: 'right'
+                valign: 'middle'
+                text_size: self.size
+
+            Spinner:
+                id: spinner_fin_rally
+                text: root.lbl_fin_rally_hint
+                values: ['kill', 'ace', 'error rival', 'bloqueo', 'fuera']
+                font_size: '12sp'
+                background_color: 0.15, 0.18, 0.25, 1
+                color: 1, 1, 1, 1

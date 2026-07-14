@@ -1,0 +1,180 @@
+{
+  "headers": {
+    "jugador": "GIOCATORE",
+    "accion": "AZIONE",
+    "zona": "ZONA",
+    "calidad": "QUALITÀ",
+    "toque": "Contatto"
+  },
+  "acciones": {
+    "saque": "BATTUTA",
+    "ataque": "ATTACCO",
+    "recepcion": "RICEZIONE",
+    "bloqueo": "MURO",
+    "defensa": "DIFESA",
+    "set": "SET"
+  },
+  "tipo": {
+    "float":      "Float",
+    "jump":       "Jump",
+    "jump_float": "J Float",
+    "spike":      "Spike",
+    "tip":        "Tip",
+    "roll":       "Roll",
+    "off_speed":  "Off-Spd",
+    "dump":       "Dump"
+  },
+  "quality": {
+    "ace":      "ACE",
+    "kill":     "KILL",
+    "en_juego": "IN GIOCO",
+    "bloqueado":"MURATO",
+    "error":    "ERRORE",
+    "perfecto": "PERFETTO",
+    "bueno":    "BUONO",
+    "malo":     "MALE",
+    "punto":    "PUNTO",
+    "toque":    "TOCCO",
+    "ninguno":  "NESSUNO"
+  },
+  "zonas": {
+    "nuestra": "NOSTRO CAMPO",
+    "rival":   "CAMPO AVVERSARIO"
+  },
+  "marcador": {
+    "ganamos": "PUNTO NOSTRO",
+    "perdemos": "PUNTO LORO"
+  },
+  "fin_rally": {
+    "label": "Fine Rally:",
+    "hint":  "Motivo... (Opzionale)"
+  },
+  "menu": {
+    "ayuda":     "AIUTO",
+    "rotacion":  "ROT",
+    "mapas":     "MAPPE",
+    "sub":       "CAMB",
+    "reporte":   "REPORT",
+    "nuevo_set": "NUOVO\nSET",
+    "fin":       "FINE"
+  },
+  "rotacion": {
+    "titulo":   "Rotazione Attuale",
+    "rotacion": "Rotazione",
+    "pos":      "Pos",
+    "libero":   "Libero"
+  },
+  "sub": {
+    "titulo":        "Sostituzione Giocatore",
+    "selecciona_pos":"Seleziona la posizione da sostituire:",
+    "pos":           "Pos",
+    "jersey_entra":  "Maglia entrante:",
+    "confirmar":     "Conferma Cambio"
+  },
+  "idioma": {
+    "titulo":  "Seleziona la lingua",
+    "guardar": "Continua"
+  },
+  "inicio": {
+    "titulo":         "VOLLEYBALL STATS",
+    "nuevo_partido":  "+ NUOVA PARTITA",
+    "recientes":      "Partite Recenti:",
+    "sin_partidos": "Nessuna partita registrata.\nPremi 'Nuova Partita' per iniziare."
+  },
+  "configuracion": {
+    "titulo":       "CONFIGURAZIONE PARTITA",
+    "hint_equipo":  "Nome della squadra",
+    "hint_rival":   "Nome dell'avversario",
+    "iniciar_set":  "Inizia Set",
+    "error_nombres":"⚠️ Devi compilare entrambi i nomi."
+  },
+  "general": {
+    "volver":   "< Indietro",
+    "aceptar":  "Accetta",
+    "cancelar": "Annulla"
+  },
+  "alineacion": {
+    "titulo":           "Formazione Iniziale",
+    "fase_inicial":     "Fase Iniziale:",
+    "con_saque":        "Al Servizio",
+    "en_recepcion":     "In Ricezione",
+    "pos":              "Pos",
+    "libero":           "Libero (q)",
+    "guardar":          "Salva Formazione",
+    "error_libero":     "⚠️ Valore non valido per il Libero: deve essere un numero",
+    "error_vacia":      "⚠️ La posizione {} è vuota",
+    "error_invalida":   "⚠️ Valore non valido nella posizione {}: deve essere un numero",
+    "error_duplicados": "⚠️ Ci sono maglie duplicate nella formazione"
+  },
+  "reporte": {
+    "sin_datos":          "Report: Nessun dato",
+    "titulo":             "Report: {} vs {}",
+    "col_set":            "Set",
+    "col_rally":          "Rally",
+    "col_marcador":       "Punteggio",
+    "col_jugador":        "Giocatore",
+    "col_accion":         "Azione",
+    "col_zona":           "Zona",
+    "col_calidad":        "Qualità",
+    "exportar":           "ESPORTA IN CSV (MAXPREPS)",
+    "export_ok_titulo":   "Esportazione Riuscita! ✅",
+    "export_ok_msg":      "Il file è stato salvato in:\n\n{}",
+    "export_error_titulo":"Errore ❌",
+    "export_error_msg":   "Si è verificato un problema durante l'esportazione:\n\n{}"
+  },
+  "mapas": {
+    "titulo":        "Analisi Dati: Mappe Visive",
+    "tipos_mapa":    "Tipi di Mappa",
+    "todos":         "Tutti",
+    "btn_ataque":    "3. Efficienza Attacco",
+    "btn_recepcion": "5. Calore Ricezione",
+    "btn_saque":     "1. Efficienza Battuta",
+    "btn_defensa":   "6. Zone Difesa",
+    "btn_dir_ataque":"4. Direzione Attacchi",
+    "btn_dir_saque": "2. Direzione Battute",
+    "cerrar":        "Chiudi Analisi",
+    "exito":         "Successo",
+    "con_direccion": "Con direzione",
+    "sin_destino":   "Senza zona destinazione"
+  },
+  "ayuda": {
+    "titulo":       "Manuale Tattico: Guida Rapida Codici",
+    "cerrar":       "Chiudi Manuale",
+    "card1_titulo": "1. STRUTTURA DEL CODICE",
+    "card1_texto":  "[size=24][b][color=33CC33]Azione[/color] + [color=3399FF]Slot[/color] + [color=FF9900]Zona[/color] + [color=CC3333]Risultato[/color][/b][/size]\nEsempio: [b]s11a[/b] (Battuta dallo slot 1, zona 1, Ace)",
+    "card2_titulo": "2. AZIONI (Skills)",
+    "card2_texto":  "  [b]s[/b] = Battuta (Serve)\n  [b]a[/b] = Attacco (Attack)\n  [b]r[/b] = Ricezione (Reception)\n  [b]d[/b] = Difesa (Dig)\n  [b]b[/b] = Muro (Block)\n  [b]e[/b] = Alzata (Set)",
+    "card3_titulo": "3. SLOT E ZONE",
+    "card3_texto":  "[b]Slot (Origine):[/b] Da 1 a 6 (posizione attuale del giocatore).\n[b]Zone (Destinazione):[/b] Da 1 a 6 secondo la mappa standard.",
+    "card4_titulo": "4. RISULTATI (Valutazione)",
+    "card4_texto":  "[color=33CC33][b]Positivi:[/b][/color]   [b]k[/b] (Kill),  [b]a[/b] (Ace),  [b]+[/b] (Positivo),  [b]p[/b] (Perfetto)\n[color=CC3333][b]Negativi:[/b][/color]   [b]e[/b] (Errore),  [b]=[/b] (Errore diretto)\n[color=AAAAAA][b]Neutri:[/b][/color]   [b]-[/b] (Male),  [b]![/b] (Regolare)",
+    "card5_titulo": "5. ATTACCO CON DIREZIONE",
+    "card5_texto":  "Scegliendo ATTACCO, dopo la zona ORIGINE il campo passa alla vista AVVERSARIO.\nPuoi segnare la zona DESTINAZIONE (opzionale) per la mappa frecce.\nSe il gioco è veloce, salta la destinazione e premi QUALITÀ direttamente.",
+    "card6_titulo": "📝 ESEMPI PRATICI",
+    "card6_texto":  "• [b]a43k[/b] → Attacco dallo slot 4, zona 3, [color=33CC33]Kill[/color].\n• [b]r65-[/b] → Ricezione dallo slot 6, zona 5, [color=CC3333]Male[/color].\n• [b]s51=[/b] → Battuta dallo slot 5, zona 1, [color=CC3333]Errore[/color]."
+  },
+  "dashboard": {
+    "titulo":           "Dashboard Tattico: Decisioni",
+    "tab_global":       "Metriche Globali",
+    "tab_rotaciones":   "Bilancio Rotazioni",
+    "tab_lideres":      "Leader",
+    "eff_ataque":       "Efficienza Attacco",
+    "recepcion":        "Ricezione (+/#)",
+    "side_out":         "Side-Out %",
+    "break_point":      "Break Point %",
+    "rotacion":         "Rotazione",
+    "max_anotador":     "Miglior Marcatore",
+    "mejor_recepcion":  "Migliore in Ricezione",
+    "mas_errores":      "Più Errori",
+    "cerrar":           "Chiudi Dashboard"
+  },
+  "errores": {
+    "titulo":               "⚠️ Attenzione",
+    "entendido":            "Capito",
+    "libero_posicion":      "Il libero può giocare SOLO nelle posizioni di seconda linea (1, 5, 6).",
+    "libero_no_registrado": "Nessun libero registrato per questo set.",
+    "faltan_datos":         "Dati mancanti. Seleziona GIOCATORE, AZIONE e ZONA prima.",
+    "no_partido":           "Nessuna partita attiva.",
+    "nada_que_deshacer":    "Nessuna azione da annullare."
+  }
+}

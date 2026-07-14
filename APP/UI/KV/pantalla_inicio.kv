@@ -1,0 +1,59 @@
+<PantallaInicio>:
+    FloatLayout:
+        BoxLayout:
+            orientation: "vertical"
+            padding: 20
+            spacing: 15
+
+            # Título
+            Label:
+                text: root.lbl_titulo
+                font_size: 32
+                bold: True
+                size_hint_y: 0.15
+
+            # Botón para nuevo partido
+            Button:
+                text: root.lbl_nuevo_partido
+                size_hint_y: 0.12
+                font_size: 20
+                bold: True
+                on_press: root.nuevo_partido()
+
+            # Separador
+            Label:
+                text: root.lbl_recientes
+                font_size: 18
+                size_hint_y: 0.08
+                halign: "left"
+                text_size: self.size
+                padding: [10, 0]
+
+            # Lista de partidos (scrollable)
+            ScrollView:
+                size_hint_y: 0.65
+
+                BoxLayout:
+                    id: lista_partidos
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: 10
+                    padding: [0, 10]
+
+        Button:
+            pos_hint: {'x': 0.018, 'y': 0.85}
+            size_hint: (0.06, 0.05)
+            text: "ABC"
+            font_size: '15sp'
+            font_name: 'data/fonts/DejaVuSans.ttf'
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            on_press: root.cambiar_idioma()
+            canvas.before:
+                Color:
+                    rgba: (0.2, 0.2, 0.2, 1) if self.state == 'normal' else (0.08, 0.25, 0.52, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [5]

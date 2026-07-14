@@ -1,0 +1,137 @@
+#:kivy 2.0.0
+
+<PantallaReporte>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 8
+        canvas.before:
+            Color:
+                rgba: 0.08, 0.08, 0.12, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ── BARRA SUPERIOR ──────────────────────────────────────
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '50dp'
+            spacing: 15
+
+            Button:
+                text: root.lbl_volver
+                size_hint_x: 0.15
+                background_color: 0.25, 0.25, 0.30, 1
+                bold: True
+                on_release:
+                    app.root.transition.direction = 'right'
+                    app.root.current = 'inicio'
+
+            Label:
+                id: titulo_reporte
+                text: "Reporte"
+                font_size: '20sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+
+        # ── TABS ────────────────────────────────────────────────
+        TabbedPanel:
+            do_default_tab: False
+            background_color: 0.10, 0.12, 0.16, 1
+            tab_width: 160
+
+            # ── TAB STATS (Vista Clásica) ───────────────────────
+            TabbedPanelItem:
+                text: "Stats"
+                bold: True
+
+                BoxLayout:
+                    orientation: 'vertical'
+
+                    # Fondo header stats (Sticky Header)
+                    GridLayout:
+                        id: header_stats
+                        cols: 7
+                        size_hint_y: None
+                        height: '36dp'
+                        canvas.before:
+                            Color:
+                                rgba: 0.15, 0.20, 0.30, 1
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                    # Tabla stats con scroll
+                    ScrollView:
+                        GridLayout:
+                            id: tabla_stats
+                            cols: 7
+                            size_hint_y: None
+                            height: self.minimum_height
+                            row_default_height: '32dp'
+                            spacing: [0, 1]
+
+            # ── TAB VREN (Vista de Investigación) ───────────────
+            TabbedPanelItem:
+                text: "VREN"
+                bold: True
+
+                BoxLayout:
+                    orientation: 'vertical'
+
+                    # Fondo header VREN (Sticky Header ampliado)
+                    ScrollView:
+                        size_hint_y: None      # <--- ¡AGREGA ESTA LÍNEA!
+                        height: '36dp'         # <--- ¡Y ESTA LÍNEA!
+                        do_scroll_y: False
+                        do_scroll_x: True
+                        bar_width: 0  # Ocultamos la barra de este scroll para que parezca fijo
+                        # Vinculamos el scroll X de la tabla con el del header
+                        scroll_x: scroll_vren_tabla.scroll_x
+                        
+                        GridLayout:
+                            id: header_vren
+                            cols: 15
+                            size_hint: (None, None)
+                            height: '36dp'
+                            # El ancho debe coincidir con el de la tabla
+                            width: max(self.minimum_width, root.width * 1.5)
+                            col_default_width: '90dp'
+                            col_force_default: True
+                            canvas.before:
+                                Color:
+                                    rgba: 0.10, 0.20, 0.15, 1
+                                Rectangle:
+                                    pos: self.pos
+                                    size: self.size
+
+                    # Tabla VREN con scroll horizontal + vertical
+                    ScrollView:
+                        id: scroll_vren_tabla
+                        do_scroll_x: True
+                        do_scroll_y: True
+                        GridLayout:
+                            id: tabla_vren
+                            cols: 15
+                            size_hint: (None, None)
+                            # Ampliamos el ancho mínimo al 150% de la pantalla para las 15 columnas
+                            width: max(self.minimum_width, root.width * 1.5)
+                            height: self.minimum_height
+                            row_default_height: '32dp'
+                            col_default_width: '90dp'
+                            col_force_default: True
+                            spacing: [0, 1]
+
+        # ── BOTÓN EXPORTAR ──────────────────────────────────────
+        Button:
+            text: root.lbl_exportar
+            size_hint_y: None
+            height: '48dp'
+            font_size: '16sp'
+            bold: True
+            background_color: 0.10, 0.55, 0.20, 1
+            on_release: root.exportar_datos()

@@ -1,0 +1,180 @@
+{
+  "headers": {
+    "jugador": "JUGADOR",
+    "accion": "ACCIÓN",
+    "zona": "ZONA",
+    "calidad": "CALIDAD",
+    "toque": "Toque"
+  },
+  "acciones": {
+    "saque": "SAQUE",
+    "ataque": "ATAQUE",
+    "recepcion": "RECEPCIÓN",
+    "bloqueo": "BLOQUEO",
+    "defensa": "DEFENSA",
+    "set": "SET"
+  },
+  "tipo": {
+    "float":      "Float",
+    "jump":       "Jump",
+    "jump_float": "J Float",
+    "spike":      "Spike",
+    "tip":        "Tip",
+    "roll":       "Roll",
+    "off_speed":  "Off-Spd",
+    "dump":       "Dump"
+  },
+  "quality": {
+    "ace":      "ACE",
+    "kill":     "KILL",
+    "en_juego": "EN JUEGO",
+    "bloqueado":"BLOQUEADO",
+    "error":    "ERROR",
+    "perfecto": "PERFECTO",
+    "bueno":    "BUENO",
+    "malo":     "MALO",
+    "punto":    "PUNTO",
+    "toque":    "TOQUE",
+    "ninguno":  "NINGUNO"
+  },
+  "zonas": {
+    "nuestra": "NUESTRA CANCHA",
+    "rival":   "CANCHA RIVAL"
+  },
+  "marcador": {
+    "ganamos": "GANAMOS",
+    "perdemos": "PERDEMOS"
+  },
+  "fin_rally": {
+    "label": "Fin del Rally:",
+    "hint":  "Razón... (Opcional)"
+  },
+  "menu": {
+    "ayuda":     "AYUDA",
+    "rotacion":  "ROT",
+    "mapas":     "MAPAS",
+    "sub":       "SUB",
+    "reporte":   "REPORTE",
+    "nuevo_set": "NUEVO\nSET",
+    "fin":       "FIN"
+  },
+  "rotacion": {
+    "titulo":   "Rotación Actual",
+    "rotacion": "Rotación",
+    "pos":      "Pos",
+    "libero":   "Líbero"
+  },
+  "sub": {
+    "titulo":        "Sustitución de Jugador",
+    "selecciona_pos":"Selecciona la posición a sustituir:",
+    "pos":           "Pos",
+    "jersey_entra":  "Jersey que entra:",
+    "confirmar":     "Confirmar Cambio"
+  },
+  "idioma": {
+    "titulo":  "Selecciona tu idioma",
+    "guardar": "Continuar"
+  },
+  "inicio": {
+    "titulo":         "VOLLEYBALL STATS",
+    "nuevo_partido":  "+ NUEVO PARTIDO",
+    "recientes":      "Partidos Recientes:",
+    "sin_partidos": "Sin partidos registrados.\nPresiona 'Nuevo Partido' para comenzar."
+  },
+  "configuracion": {
+    "titulo":       "CONFIGURACIÓN DEL PARTIDO",
+    "hint_equipo":  "Nombre del equipo",
+    "hint_rival":   "Nombre del rival",
+    "iniciar_set":  "Iniciar Set",
+    "error_nombres":"⚠️ Debes llenar ambos nombres."
+  },
+  "general": {
+    "volver":   "< Volver",
+    "aceptar":  "Aceptar",
+    "cancelar": "Cancelar"
+  },
+  "alineacion": {
+    "titulo":           "Alineación Inicial",
+    "fase_inicial":     "Fase Inicial:",
+    "con_saque":        "Con Saque",
+    "en_recepcion":     "En Recepción",
+    "pos":              "Pos",
+    "libero":           "Líbero (q)",
+    "guardar":          "Guardar Alineación",
+    "error_libero":     "⚠️ Valor inválido en Líbero: debe ser un número",
+    "error_vacia":      "⚠️ Posición {} está vacía",
+    "error_invalida":   "⚠️ Valor inválido en posición {}: debe ser un número",
+    "error_duplicados": "⚠️ Hay jerseys duplicados en la alineación"
+  },
+  "reporte": {
+    "sin_datos":          "Reporte: Sin datos",
+    "titulo":             "Reporte: {} vs {}",
+    "col_set":            "Set",
+    "col_rally":          "Rally",
+    "col_marcador":       "Marcador",
+    "col_jugador":        "Jugador",
+    "col_accion":         "Acción",
+    "col_zona":           "Zona",
+    "col_calidad":        "Calidad",
+    "exportar":           "EXPORTAR A CSV (MAXPREPS)",
+    "export_ok_titulo":   "¡Exportación Exitosa! ✅",
+    "export_ok_msg":      "Tu archivo se ha guardado correctamente en:\n\n{}",
+    "export_error_titulo":"Error ❌",
+    "export_error_msg":   "Ocurrió un problema al exportar el archivo:\n\n{}"
+  },
+  "mapas": {
+    "titulo":        "Análisis de Datos: Mapas Visuales",
+    "tipos_mapa":    "Tipos de Mapa",
+    "todos":         "Todos",
+    "btn_ataque":    "3. Eficacia de Ataque",
+    "btn_recepcion": "5. Calor de Recepción",
+    "btn_saque":     "1. Eficacia de Saque",
+    "btn_defensa":   "6. Zonas de Defensa",
+    "btn_dir_ataque":"4. Dirección de Ataques",
+    "btn_dir_saque": "2. Dirección de Saques",
+    "cerrar":        "Cerrar Análisis",
+    "exito":         "Éxito",
+    "con_direccion": "Con dirección",
+    "sin_destino":   "Sin zona destino"
+  },
+  "ayuda": {
+    "titulo":       "Manual Táctico: Guía Rápida de Códigos",
+    "cerrar":       "Cerrar Manual",
+    "card1_titulo": "1. ESTRUCTURA DEL CÓDIGO",
+    "card1_texto":  "[size=24][b][color=33CC33]Acción[/color] + [color=3399FF]Slot[/color] + [color=FF9900]Zona[/color] + [color=CC3333]Resultado[/color][/b][/size]\nEjemplo: [b]s11a[/b] (Saque del 1, a zona 1, Ace)",
+    "card2_titulo": "2. ACCIONES (Skills)",
+    "card2_texto":  "  [b]s[/b] = Saque (Serve)\n  [b]a[/b] = Ataque (Attack)\n  [b]r[/b] = Recepción (Reception)\n  [b]d[/b] = Defensa (Dig)\n  [b]b[/b] = Bloqueo (Block)",
+    "card3_titulo": "3. SLOTS Y ZONAS",
+    "card3_texto":  "[b]Slots (Origen):[/b] Del 1 al 6 (posición actual del jugador en cancha).\n[b]Zonas (Destino):[/b] Del 1 al 6 según el mapa estándar de voleibol.\n(1=Fondo Der, 6=Fondo Centro, 5=Fondo Izq, etc.)",
+    "card4_titulo": "4. RESULTADOS (Evaluación)",
+    "card4_texto":  "[color=33CC33][b]Positivos:[/b][/color]   [b]k[/b] (Kill),  [b]a[/b] (Ace),  [b]+[/b] (Positivo),  [b]p[/b] (Perfecto)\n[color=CC3333][b]Negativos:[/b][/color]   [b]e[/b] (Error),  [b]=[/b] (Error directo)\n[color=AAAAAA][b]Neutrales:[/b][/color]   [b]-[/b] (Malo),  [b]![/b] (Regular)",
+    "card5_titulo": "5. ATAQUE CON DIRECCIÓN",
+    "card5_texto":  "Al elegir ATAQUE, tras seleccionar la zona ORIGEN la cancha cambia a vista RIVAL.\nPuedes marcar la zona DESTINO (opcional) para generar el mapa de flechas.\nSi el juego va rápido, omite el destino y presiona QUALITY directamente.",
+    "card6_titulo": "📝 EJEMPLOS PRÁCTICOS",
+    "card6_texto":  "• [b]a43k[/b] → Ataque del slot 4, zona 3, [color=33CC33]Kill[/color].\n• [b]r65-[/b] → Recepción del slot 6, zona 5, [color=CC3333]Malo[/color].\n• [b]s51=[/b] → Saque del slot 5, zona 1, [color=CC3333]Error[/color]."
+  },
+  "dashboard": {
+    "titulo":           "Dashboard Táctico: Toma de Decisiones",
+    "tab_global":       "Métricas Globales",
+    "tab_rotaciones":   "Balance por Rotación",
+    "tab_lideres":      "Líderes",
+    "eff_ataque":       "Eficiencia Ataque",
+    "recepcion":        "Recepción (+/#)",
+    "side_out":         "Side-Out %",
+    "break_point":      "Break Point %",
+    "rotacion":         "Rotación",
+    "max_anotador":     "Máximo Anotador",
+    "mejor_recepcion":  "Mejor Recepción",
+    "mas_errores":      "Más Errores",
+    "cerrar":           "Cerrar Dashboard"
+  },
+  "errores": {
+    "titulo":               "⚠️ Atención",
+    "entendido":            "Entendido",
+    "libero_posicion":      "El líbero SOLO puede jugar en posiciones zagueras (1, 5, 6).",
+    "libero_no_registrado": "No hay líbero registrado en este set.",
+    "faltan_datos":         "Faltan datos. Selecciona JUGADOR, ACCIÓN y ZONA primero.",
+    "no_partido":           "No hay partido activo.",
+    "nada_que_deshacer":    "No hay acciones para deshacer."
+  }
+}

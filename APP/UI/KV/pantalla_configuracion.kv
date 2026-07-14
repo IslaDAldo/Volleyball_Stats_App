@@ -1,0 +1,53 @@
+<PantallaConfiguracion>:
+    FloatLayout:
+        BoxLayout:
+            orientation: "vertical"
+            padding: [20, 80, 20, 20] 
+            spacing: 20
+
+            Label:
+                text: root.lbl_titulo
+                font_size: 28
+                size_hint_y: 0.2  # Le damos su propio espacio al título
+
+            TextInput:
+                id: nombre_equipo
+                hint_text: root.lbl_hint_equipo
+                multiline: False
+                # --- HACEMOS EL TEXTINPUT MÁS DELGADO ---
+                size_hint_y: None  
+                height: 50         
+
+            TextInput:
+                id: nombre_rival
+                hint_text: root.lbl_hint_rival
+                multiline: False
+                # --- HACEMOS EL TEXTINPUT MÁS DELGADO ---
+                size_hint_y: None  
+                height: 50         
+
+            # --- TRUCO DE DISEÑO ---
+            # Este widget vacío actúa como un resorte invisible 
+            # que empuja el botón de Iniciar Set hacia abajo.
+            Widget:
+                size_hint_y: 0.2 
+
+            Button:
+                text: root.lbl_iniciar_set
+                # --- HACEMOS EL BOTÓN MÁS GRUESO ---
+                size_hint_y: 0.3  # Antes estaba en 0.3, ahora es más imponente
+                font_size: 20     # Letra un poco más grande
+                bold: True
+                on_press: root.iniciar_set()
+
+        # BOTÓN DE REGRESO FLOTANTE
+        Button:
+            text: root.lbl_volver
+            size_hint: (None, None)
+            size: (100, 45)
+            pos_hint: {'x': 0.02, 'top': 0.98}
+            background_color: (0.2, 0.2, 0.2, 1)
+            color: (1, 1, 1, 1)
+            on_press: 
+                app.root.transition.direction = 'right'
+                app.root.current = 'inicio'
