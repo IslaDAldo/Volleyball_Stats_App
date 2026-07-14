@@ -1,4 +1,4 @@
-﻿# Volleyball Stats App
+# Volleyball Stats App
 
 Aplicacion de escritorio construida en Kivy para el registro de acciones en tiempo real durante partidos de voleibol - saques, ataques, recepciones, bloqueos y defensas - con captura de zona de cancha, marcador en vivo, rotaciones y exportacion de datos.
 
@@ -47,7 +47,7 @@ La app comenzo como un prototipo de linea de comandos para probar la logica de c
 
 Requiere tener uv instalado (https://docs.astral.sh/uv/).
 
-    git clone https://github.com/TU_USUARIO/volleyball-stats-app.git
+    git clone https://github.com/IslaDAldo/volleyball-stats-app.git
     cd volleyball-stats-app
     uv sync
     uv run main.py
