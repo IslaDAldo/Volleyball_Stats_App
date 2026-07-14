@@ -1,0 +1,22 @@
+﻿# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.buildozer/
+bin/
+
+# Datos locales y de partidos reales - no deben subirse
+DATA_LOCAL/preferencias.json
+matches/*
+DATOS_PARTIDOS/*
+REPORTES_EXPORTADOS/*.csv
+!matches/.gitkeep
+!DATOS_PARTIDOS/.gitkeep
+!REPORTES_EXPORTADOS/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
